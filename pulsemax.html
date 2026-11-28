@@ -1,307 +1,145 @@
-from pathlib import Path
-
-
-def generate_pulsmax_page(
-    output_path: str = "pulsmax.html",
-    jar_image: str = "assets/0111 11321_2.png",
-    box_image: str = "assets/Free_Box_Mockup_3.jpg",
-) -> Path:
-    html_content = f"""<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PULS MAX — Men's Wellness Herbal Cream | LeadX</title>
+  <title>Pulsemax — LeadX (Pvt) Ltd</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    html {{ scroll-behavior: smooth; }}
-    .glass-nav {{
-      background: rgba(9, 15, 30, 0.84);
+    html { scroll-behavior: smooth; }
+    .glass-nav {
+      background: rgba(9, 15, 30, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-    }}
+    }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
 
-  <!-- Navbar -->
+  <!-- Header / Navigation -->
   <header class="glass-nav fixed top-0 inset-x-0 z-50 border-b border-white/10">
     <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 font-bold tracking-tight text-lg">
+      <a href="./" class="flex items-center gap-2.5 font-bold tracking-tight text-lg">
         <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-        <span>PULS <span class="text-rose-500">MAX</span></span>
-        <span class="text-xs font-normal text-slate-400 hidden sm:inline">Men's Wellness Cream</span>
+        <span>LEAD<span class="text-amber-400">X</span></span>
+        <span class="text-xs font-normal text-slate-400 hidden sm:inline">Pulsemax</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
-        <a href="#packaging" class="hover:text-amber-300 transition">Packaging</a>
-        <a href="#highlights" class="hover:text-amber-300 transition">Highlights</a>
-        <a href="#how-to-order" class="hover:text-amber-300 transition">How to Order</a>
-        <a href="#order" class="px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
-          Order Now
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="./" class="hover:text-amber-300 transition">මුල් පිටුව</a>
+        <a href="naturwave.html" class="hover:text-amber-300 transition">Naturwave</a>
+        <a href="pulsemax.html" class="text-amber-400 font-semibold">Pulsemax</a>
+        <a href="about.html" class="hover:text-amber-300 transition">අප ගැන</a>
+        <a href="contact.html?product=Pulsemax" class="px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
+          ඇණවුම් කරන්න
         </a>
       </nav>
-      <a href="#order" class="md:hidden px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-semibold">
-        Order
-      </a>
+
+      <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"
+        class="md:hidden px-3 py-1.5 rounded-lg border border-white/15 text-xs font-semibold text-slate-200">
+        මෙනුව
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-slate-950/95 px-5 py-4 space-y-3 text-sm">
+      <a href="./" class="block py-1 text-slate-300 hover:text-amber-300">මුල් පිටුව</a>
+      <a href="naturwave.html" class="block py-1 text-slate-300 hover:text-amber-300">Naturwave</a>
+      <a href="pulsemax.html" class="block py-1 text-amber-400 font-semibold">Pulsemax</a>
+      <a href="about.html" class="block py-1 text-slate-300 hover:text-amber-300">අප ගැන</a>
+      <a href="contact.html?product=Pulsemax" class="block py-2 px-4 rounded-xl bg-amber-400 text-slate-950 font-semibold text-center">ඇණවුම් කරන්න</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="pt-28 pb-20 px-5 border-b border-white/10 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.18),_transparent_62%)]">
+  <!-- Hero -->
+  <section class="pt-28 pb-16 px-5 border-b border-white/10 bg-[radial-gradient(ellipse_at_top,_rgba(59,130,246,0.18),_transparent_62%)]">
     <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-6">
+      <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-500/15 border border-blue-400/30 text-blue-200 text-xs font-medium">
-          <span>PULS MAX</span>
+          <span>PULSEMAX</span>
           <span>•</span>
-          <span>Men's Wellness Herbal Cream</span>
+          <span>Men's Wellness Cream</span>
         </div>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
-          Targeted Daily Care with <span class="text-amber-400">PULS MAX</span> Herbal Cream.
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
+          විශ්වාසවන්ත සත්කාරය සඳහා <span class="text-amber-400">Pulsemax</span>
         </h1>
-        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-          Presented in a deep royal-blue and gold finish with trilingual directions, PULS MAX is designed for men's topical wellness routines with fast islandwide delivery across Sri Lanka.
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          සිංහල, ඉංග්‍රීසි සහ දෙමළ භාෂාවලින් භාවිත උපදෙස් ඇතුළත් පැහැදිලි ලේබලයක් සහ ආකර්ෂණීය ඇසුරුමක් සහිත Pulsemax නිෂ්පාදනය පිළිබඳ සියලු විස්තර මෙතැනින් ලබා ගන්න.
         </p>
         <div class="flex flex-wrap gap-3.5 pt-1">
-          <a href="#order" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
-            Order PULS MAX
+          <a href="contact.html?product=Pulsemax" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
+            Pulsemax ඇණවුම් කරන්න
           </a>
-          <a href="#packaging" class="px-6 py-3 rounded-xl border border-white/15 text-slate-200 hover:bg-white/5 transition">
-            View Jar &amp; Box
+          <a href="#details" class="px-6 py-3 rounded-xl border border-white/15 text-slate-200 hover:bg-white/5 transition">
+            විස්තර බලන්න
           </a>
         </div>
       </div>
 
-      <!-- Featured Product Visual -->
-      <div class="lg:col-span-5">
-        <div class="rounded-3xl bg-slate-900/90 border border-white/10 p-6 sm:p-7 space-y-5 shadow-2xl">
-          <div class="rounded-2xl bg-white p-5 flex items-center justify-center min-h-[250px]">
-            <img
-              src="{jar_image}"
-              alt="PULS MAX Men's Wellness Cream Jar with Gold Cap"
-              class="max-h-56 w-auto object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-            />
-            <p class="hidden text-xs text-slate-600">Place image at: <code>{jar_image}</code></p>
-          </div>
-          <div class="flex items-center justify-between border-t border-white/10 pt-4">
-            <div>
-              <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Product Line</p>
-              <h2 class="text-xl font-bold mt-0.5">PULS MAX Herbal Cream</h2>
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-3xl bg-slate-900/90 border border-white/10 p-6 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-2xl bg-white p-4 flex items-center justify-center h-44">
+              <img src="assets/0111 11321_2.png" alt="Pulsemax Cream Jar" class="max-h-36 w-auto object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <span class="hidden text-xs text-slate-600">assets/0111 11321_2.png</span>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-              Available
-            </span>
+            <div class="rounded-2xl bg-white p-4 flex items-center justify-center h-44">
+              <img src="assets/Free_Box_Mockup_3.jpg" alt="Pulsemax Outer Box" class="max-h-36 w-auto object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <span class="hidden text-xs text-slate-600">assets/Free_Box_Mockup_3.jpg</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between border-t border-white/10 pt-3 text-xs text-slate-400">
+            <span>Jar &amp; Outer Box</span>
+            <span class="text-emerald-300">Available</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Packaging Showcase (Jar + Box Mockup) -->
-  <section id="packaging" class="py-20 px-5 border-b border-white/10">
+  <!-- Details -->
+  <section id="details" class="py-16 px-5 border-b border-white/10">
     <div class="max-w-6xl mx-auto">
-      <div class="max-w-2xl mb-12">
-        <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Packaging Presentation</p>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Outer Box &amp; Cream Jar</h2>
-        <p class="text-slate-400 text-sm sm:text-base mt-2">
-          Cohesive deep-blue branding with gold cap accents on the jar and bold PULS MAX outer carton presentation.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-8">
-        <div class="rounded-3xl bg-slate-900/75 border border-white/10 p-6 space-y-4">
-          <div class="rounded-2xl bg-white p-6 flex items-center justify-center h-72">
-            <img
-              src="{jar_image}"
-              alt="PULS MAX Cream Jar"
-              class="max-h-60 w-auto object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-            />
-            <p class="hidden text-xs text-slate-600">Missing: <code>{jar_image}</code></p>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold text-white">Cream Jar</h3>
-            <p class="text-sm text-slate-300 mt-1">
-              Gold-finished cap, clear base, dark blue wraparound label, and usage instructions printed in Sinhala, English, and Tamil.
-            </p>
-          </div>
-        </div>
-
-        <div class="rounded-3xl bg-slate-900/75 border border-white/10 p-6 space-y-4">
-          <div class="rounded-2xl bg-white p-6 flex items-center justify-center h-72">
-            <img
-              src="{box_image}"
-              alt="PULS MAX Herbal Cream Outer Box Mockup"
-              class="max-h-60 w-auto object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-            />
-            <p class="hidden text-xs text-slate-600">Missing: <code>{box_image}</code></p>
-          </div>
-          <div>
-            <h3 class="text-lg font-semibold text-white">Outer Carton Box</h3>
-            <p class="text-sm text-slate-300 mt-1">
-              Structured retail box featuring the PULS MAX emblem, Men's Wellness Cream subtitle, and Herbal Cream identification.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Key Highlights -->
-  <section id="highlights" class="py-20 px-5 border-b border-white/10 bg-slate-900/30">
-    <div class="max-w-6xl mx-auto">
-      <div class="max-w-2xl mb-12">
-        <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Why PULS MAX</p>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Designed for Practical Daily Use</h2>
-      </div>
+      <h2 class="text-2xl sm:text-3xl font-bold mb-8">ප්‍රධාන කරුණු</h2>
       <div class="grid md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-slate-950 border border-white/10 space-y-2">
-          <h3 class="text-lg font-semibold text-white">Trilingual Label Clarity</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Clear product details and application notes presented across Sinhala, English, and Tamil.
-          </p>
+        <div class="p-6 rounded-2xl bg-slate-900/75 border border-white/10 space-y-2">
+          <h3 class="text-lg font-semibold text-amber-300">ත්‍රෛභාෂා ලේබල් විස්තර</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">භාවිත උපදෙස් සහ නිෂ්පාදන තොරතුරු සිංහල, ඉංග්‍රීසි සහ දෙමළ භාෂාවලින් පැහැදිලිව දක්වා ඇත.</p>
         </div>
-        <div class="p-6 rounded-2xl bg-slate-950 border border-white/10 space-y-2">
-          <h3 class="text-lg font-semibold text-white">Distinctive Retail Look</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            High-contrast blue, red, white, and gold packaging that stands out cleanly on shelf and online.
-          </p>
+        <div class="p-6 rounded-2xl bg-slate-900/75 border border-white/10 space-y-2">
+          <h3 class="text-lg font-semibold text-amber-300">ගුණාත්මක ඇසුරුම</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">රන්වන් පැහැති පියන සහිත බඳුන සහ නිල් පැහැති පිටත පෙට්ටිය මඟින් ආකර්ෂණීය පෙනුමක් ලබා දේ.</p>
         </div>
-        <div class="p-6 rounded-2xl bg-slate-950 border border-white/10 space-y-2">
-          <h3 class="text-lg font-semibold text-white">Islandwide Fulfillment</h3>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Quick order confirmation and courier delivery support for individual and bulk inquiries.
-          </p>
+        <div class="p-6 rounded-2xl bg-slate-900/75 border border-white/10 space-y-2">
+          <h3 class="text-lg font-semibold text-amber-300">පහසු ඇණවුම් ක්‍රියාවලිය</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">පෞද්ගලික හෝ තොග ඇණවුම් සඳහා සෘජුවම අප හා සම්බන්ධ වී විස්තර තහවුරු කරගත හැක.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- How to Order -->
-  <section id="how-to-order" class="py-20 px-5 border-b border-white/10">
-    <div class="max-w-6xl mx-auto">
-      <div class="max-w-2xl mb-12">
-        <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Simple Process</p>
-        <h2 class="text-3xl sm:text-4xl font-bold mt-2">How to Order</h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-slate-900/70 border border-white/10">
-          <span class="text-amber-400 font-mono text-sm font-bold">01</span>
-          <h3 class="text-lg font-semibold mt-2">Send Your Request</h3>
-          <p class="text-sm text-slate-400 mt-1.5">Enter your name, phone/WhatsApp number, city, and preferred pack quantity below.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-slate-900/70 border border-white/10">
-          <span class="text-amber-400 font-mono text-sm font-bold">02</span>
-          <h3 class="text-lg font-semibold mt-2">Order Confirmation</h3>
-          <p class="text-sm text-slate-400 mt-1.5">Our team confirms total pricing, availability, and delivery details with you.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-slate-900/70 border border-white/10">
-          <span class="text-amber-400 font-mono text-sm font-bold">03</span>
-          <h3 class="text-lg font-semibold mt-2">Doorstep Delivery</h3>
-          <p class="text-sm text-slate-400 mt-1.5">Your PULS MAX pack is dispatched directly to your specified address.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Order Form -->
-  <section id="order" class="py-20 px-5">
-    <div class="max-w-3xl mx-auto rounded-3xl bg-slate-900 border border-white/10 p-7 sm:p-10">
-      <div class="mb-7">
-        <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Direct Order &amp; Inquiry</p>
-        <h2 class="text-3xl font-bold mt-1.5">Request PULS MAX</h2>
-        <p class="text-sm text-slate-400 mt-1">Fill out the details below and our team will reach out shortly.</p>
-      </div>
-
-      <form id="pulsmaxForm" class="space-y-5" novalidate>
-        <div class="grid sm:grid-cols-2 gap-5">
-          <div>
-            <label for="fullName" class="block text-sm font-medium text-slate-200 mb-1.5">Full Name *</label>
-            <input id="fullName" name="fullName" type="text" required placeholder="Your full name"
-              class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="fullName">Please enter your name.</p>
-          </div>
-          <div>
-            <label for="phone" class="block text-sm font-medium text-slate-200 mb-1.5">Phone / WhatsApp *</label>
-            <input id="phone" name="phone" type="tel" required placeholder="07X XXX XXXX"
-              class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
-            <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="phone">Please enter a valid contact number.</p>
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-5">
-          <div>
-            <label for="inquiryType" class="block text-sm font-medium text-slate-200 mb-1.5">Inquiry Type</label>
-            <select id="inquiryType" name="inquiryType"
-              class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
-              <option value="Personal Order">Personal Order</option>
-              <option value="Wholesale / Reseller">Wholesale / Reseller</option>
-              <option value="Product Inquiry">Product Inquiry</option>
-            </select>
-          </div>
-          <div>
-            <label for="city" class="block text-sm font-medium text-slate-200 mb-1.5">City / District</label>
-            <input id="city" name="city" type="text" placeholder="e.g., Colombo, Kandy, Galle"
-              class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
-          </div>
-        </div>
-
-        <div>
-          <label for="notes" class="block text-sm font-medium text-slate-200 mb-1.5">Quantity / Notes</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="How many jars/boxes would you like?"
-            class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
-        </div>
-
-        <button type="submit"
-          class="w-full sm:w-auto px-7 py-3 rounded-xl bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition cursor-pointer">
-          Submit Request
-        </button>
-
-        <div id="formSuccess" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm">
-          Thank you! Your PULS MAX inquiry has been recorded locally for preview. Connect your form endpoint or WhatsApp link for live orders.
-        </div>
-      </form>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-white/10 py-8 px-5 text-center text-xs text-slate-400">
-    <p>© <span id="year"></span> PULS MAX. All rights reserved.</p>
+  <footer class="py-8 px-5 text-center text-xs text-slate-400 space-y-2">
+    <div class="flex flex-wrap justify-center gap-5 text-slate-300">
+      <a href="./" class="hover:text-amber-300">Home</a>
+      <a href="naturwave.html" class="hover:text-amber-300">Naturwave</a>
+      <a href="pulsemax.html" class="hover:text-amber-300">Pulsemax</a>
+      <a href="about.html" class="hover:text-amber-300">About</a>
+      <a href="contact.html" class="hover:text-amber-300">Contact</a>
+    </div>
+    <p>© <span id="year"></span> LeadX (Pvt) Ltd. All rights reserved.</p>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
-
-    const form = document.getElementById("pulsmaxForm");
-    const successBox = document.getElementById("formSuccess");
-
-    form.addEventListener("submit", (e) => {{
-      e.preventDefault();
-      let valid = true;
-
-      ["fullName", "phone"].forEach((id) => {{
-        const input = document.getElementById(id);
-        const err = document.querySelector(`[data-error-for="${{id}}"]`);
-        const isEmpty = !input.value.trim();
-        err.classList.toggle("hidden", !isEmpty);
-        if (isEmpty) valid = false;
-      }});
-
-      if (valid) {{
-        successBox.classList.remove("hidden");
-        form.reset();
-      }}
-    }});
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = !mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden", isOpen);
+      menuBtn.setAttribute("aria-expanded", String(!isOpen));
+    });
   </script>
 </body>
 </html>
-"""
-    target = Path(output_path)
-    target.write_text(html_content.strip() + "\n", encoding="utf-8")
-    return target
-
-
-if __name__ == "__main__":
-    created_file = generate_pulsmax_page("pulsmax.html")
-    print(f"Generated: {created_file.resolve()}")

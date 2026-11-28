@@ -1,255 +1,138 @@
-from pathlib import Path
-
-html_content = """<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="si">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Naturwave Wellness | LeadX (Pvt.) Ltd.</title>
+  <title>Naturwave — LeadX (Pvt) Ltd</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            royal: '#001E96',
-            cyanbrand: '#00D8F6',
-          },
-        },
-      },
-    };
-  </script>
   <style>
-    .glass-card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(0, 30, 150, 0.1);
+    html { scroll-behavior: smooth; }
+    .glass-nav {
+      background: rgba(9, 15, 30, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
 
-  <!-- Fixed Glassmorphism Navbar -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="index.html" class="text-lg sm:text-xl font-extrabold tracking-tight text-royal flex items-center gap-2">
-        <span>LeadX</span>
-        <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-cyan-100 text-royal">(Pvt.) Ltd.</span>
+  <!-- Header / Navigation -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="./" class="flex items-center gap-2.5 font-bold tracking-tight text-lg">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span>LEAD<span class="text-amber-400">X</span></span>
+        <span class="text-xs font-normal text-slate-400 hidden sm:inline">Naturwave</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-700">
-        <a href="index.html" class="hover:text-royal transition">Home</a>
-        <a href="about.html" class="hover:text-royal transition">About Us</a>
-        <a href="naturwave.html" class="text-royal underline decoration-cyanbrand decoration-2 underline-offset-4">Naturwave</a>
-        <a href="pulsemax.html" class="hover:text-royal transition">Pulsemax</a>
-        <a href="contact.html" class="px-4 py-2 rounded-full bg-royal text-white hover:bg-blue-900 transition">Contact</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="./" class="hover:text-amber-300 transition">මුල් පිටුව</a>
+        <a href="naturwave.html" class="text-amber-400 font-semibold">Naturwave</a>
+        <a href="pulsemax.html" class="hover:text-amber-300 transition">Pulsemax</a>
+        <a href="about.html" class="hover:text-amber-300 transition">අප ගැන</a>
+        <a href="contact.html" class="px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
+          සම්බන්ධ වන්න
+        </a>
       </nav>
 
-      <button id="menuButton" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
+      <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"
+        class="md:hidden px-3 py-1.5 rounded-lg border border-white/15 text-xs font-semibold text-slate-200">
+        මෙනුව
       </button>
     </div>
 
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 text-sm font-semibold">
-      <a href="index.html" class="block py-1 text-slate-700 hover:text-royal">Home</a>
-      <a href="about.html" class="block py-1 text-slate-700 hover:text-royal">About Us</a>
-      <a href="naturwave.html" class="block py-1 text-royal">Naturwave</a>
-      <a href="pulsemax.html" class="block py-1 text-slate-700 hover:text-royal">Pulsemax</a>
-      <a href="contact.html" class="block py-2 text-center rounded-lg bg-royal text-white">Contact</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-slate-950/95 px-5 py-4 space-y-3 text-sm">
+      <a href="./" class="block py-1 text-slate-300 hover:text-amber-300">මුල් පිටුව</a>
+      <a href="naturwave.html" class="block py-1 text-amber-400 font-semibold">Naturwave</a>
+      <a href="pulsemax.html" class="block py-1 text-slate-300 hover:text-amber-300">Pulsemax</a>
+      <a href="about.html" class="block py-1 text-slate-300 hover:text-amber-300">අප ගැන</a>
+      <a href="contact.html" class="block py-2 px-4 rounded-xl bg-amber-400 text-slate-950 font-semibold text-center">සම්බන්ධ වන්න</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="pt-28 pb-16 bg-gradient-to-br from-royal via-blue-900 to-slate-950 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-xs sm:text-sm text-cyan-300 mb-4 flex items-center gap-2">
-        <a href="index.html" class="hover:underline">Home</a>
-        <span>/</span>
-        <span class="text-white font-semibold">Naturwave Wellness</span>
-      </div>
-
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-white/10 text-cyan-300 border border-cyan-400/30">
-            Redefine Your Life • Herbal Supplements
-          </span>
-          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
-            Pure Botanical Science for <span class="text-cyanbrand">Everyday Wellness</span>
-          </h1>
-          <p class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
-            Naturwave brings 60-capsule herbal formulations crafted to support calm stress balance and healthy weight management—backed by LeadX (Pvt.) Ltd. across Sri Lanka.
-          </p>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <a href="contact.html" class="px-6 py-3 rounded-full bg-cyanbrand text-slate-950 font-bold text-sm hover:bg-cyan-300 transition">
-              Order / Inquire Now
-            </a>
-            <a href="#products" class="px-6 py-3 rounded-full bg-white/10 text-white font-semibold text-sm border border-white/20 hover:bg-white/20 transition">
-              View Capsules (60s)
-            </a>
-          </div>
+  <!-- Hero -->
+  <section class="pt-28 pb-16 px-5 border-b border-white/10 bg-[radial-gradient(ellipse_at_top,_rgba(16,185,129,0.16),_transparent_62%)]">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-medium">
+          <span>NATURWAVE</span>
+          <span>•</span>
+          <span>Daily Wellness &amp; Lifestyle</span>
         </div>
-
-        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-center">
-            <img src="53433.jpg" alt="Naturwave Natural Ashwagandha Capsules 60 Herbal Supplement" class="w-full h-44 object-contain rounded-xl bg-black mb-3" />
-            <p class="font-bold text-sm text-white">Ashwagandha</p>
-            <p class="text-xs text-cyan-300">60 Herbal Capsules</p>
-          </div>
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 text-center">
-            <img src="Adobe Express - file (18).jpg" alt="Naturewave Natural Garcinia Capsules 60 Herbal Supplement" class="w-full h-44 object-contain rounded-xl bg-black mb-3" />
-            <p class="font-bold text-sm text-white">Garcinia</p>
-            <p class="text-xs text-emerald-300">60 Herbal Capsules</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Product Lineup -->
-  <section id="products" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl mb-10">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-royal">Naturwave Herbal Supplement Range</h2>
-      <p class="text-slate-600 mt-2">Available in 60-capsule bottles with trilingual label clarity and islandwide Cash-on-Delivery.</p>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-8">
-      <!-- Ashwagandha Card -->
-      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="bg-black rounded-2xl p-4 mb-6 flex justify-center">
-            <img src="53433.jpg" alt="Naturwave Natural Ashwagandha Capsules 60" class="h-56 object-contain" />
-          </div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-purple-900">60 Capsules • Herbal Supplement</span>
-            <span class="text-xs font-semibold text-emerald-700">Koko Pay Available</span>
-          </div>
-          <h3 class="text-2xl font-extrabold text-slate-900 mt-2">Naturwave Natural Ashwagandha Capsules</h3>
-          <p class="text-slate-600 mt-3 text-sm leading-relaxed">
-            Formulated with Ashwagandha to support stress resilience, mental calmness, and daily vitality in a convenient 60-capsule pack.
-          </p>
-        </div>
-        <div class="pt-6 mt-6 border-t border-slate-200 flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">Pack Size: 60 Capsules</span>
-          <a href="contact.html" class="px-5 py-2.5 rounded-full bg-royal text-white text-sm font-semibold hover:bg-blue-900 transition">
-            Order / Inquire
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
+          ස්වභාවික සුවතාවය සඳහා <span class="text-amber-400">Naturwave</span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          දෛනික ජීවන රටාවට ගැළපෙන සුවතා සහ ජීවනෝපාය නිෂ්පාදන පෙළක් Naturwave හරහා හඳුන්වා දෙන අතර, දිවයින පුරා පහසු බෙදාහැරීමේ සේවාවක් සමඟ පාරිභෝගිකයින් වෙත ලබා දේ.
+        </p>
+        <div class="flex flex-wrap gap-3.5 pt-1">
+          <a href="contact.html?product=Naturwave" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
+            දැන් ඇණවුම් කරන්න
+          </a>
+          <a href="#features" class="px-6 py-3 rounded-xl border border-white/15 text-slate-200 hover:bg-white/5 transition">
+            විශේෂාංග බලන්න
           </a>
         </div>
       </div>
 
-      <!-- Garcinia Card -->
-      <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-sm flex flex-col justify-between">
-        <div>
-          <div class="bg-black rounded-2xl p-4 mb-6 flex justify-center">
-            <img src="Adobe Express - file (18).jpg" alt="Naturewave Natural Garcinia Capsules 60" class="h-56 object-contain" />
-          </div>
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-100 text-emerald-900">60 Capsules • Herbal Supplement</span>
-            <span class="text-xs font-semibold text-emerald-700">Koko Pay Available</span>
-          </div>
-          <h3 class="text-2xl font-extrabold text-slate-900 mt-2">Naturewave Natural Garcinia Capsules</h3>
-          <p class="text-slate-600 mt-3 text-sm leading-relaxed">
-            Crafted with Garcinia to complement balanced nutrition, appetite awareness, and active weight-management routines in a 60-capsule bottle.
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-slate-900/90 border border-white/10 p-7 space-y-4">
+          <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">Brand Overview</p>
+          <h2 class="text-2xl font-bold">Naturwave Wellness</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            පැහැදිලි නිෂ්පාදන තොරතුරු, නවීන ඇසුරුම්කරණය සහ වේගවත් පාරිභෝගික සහාය සමඟ Naturwave නිර්මාණය කර ඇත.
           </p>
-        </div>
-        <div class="pt-6 mt-6 border-t border-slate-200 flex items-center justify-between">
-          <span class="text-xs font-semibold text-slate-500">Pack Size: 60 Capsules</span>
-          <a href="contact.html" class="px-5 py-2.5 rounded-full bg-royal text-white text-sm font-semibold hover:bg-blue-900 transition">
-            Order / Inquire
-          </a>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+            <span>Brand: Naturwave</span>
+            <span>Delivery: Islandwide</span>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Quality & Trust -->
-  <section class="py-14 bg-white border-y border-slate-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-6">
-      <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-        <h3 class="font-bold text-lg text-royal">Herbal Supplement Focus</h3>
-        <p class="text-sm text-slate-600 mt-2">Botanical formulations designed for practical daily routines and customer trust.</p>
+  <!-- Features -->
+  <section id="features" class="py-16 px-5 border-b border-white/10">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-8">Naturwave ප්‍රධාන ලක්ෂණ</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-900/75 border border-white/10 space-y-2">
+          <h3 class="text-lg font-semibold text-amber-300">දෛනික සුවතා අවධානය</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">කාර්යබහුල දිනචරියාවට පහසුවෙන් එක් කරගත හැකි ප්‍රායෝගික නිෂ්පාදන සැලසුම.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/75 border border-white/10 space-y-2">
+          <h3 class="text-lg font-semibold text-amber-300">පැහැදිලි ඇසුරුම් සහ විස්තර</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">පාරිභෝගිකයාට පහසුවෙන් තේරුම් ගත හැකි ලෙස සකස් කළ ඇසුරුම් සහ භාවිත විස්තර.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-900/75 border border-white/10 space-y-2">
+          <h3 class="text-lg font-semibold text-amber-300">වේගවත් බෙදාහැරීම</h3>
+          <p class="text-sm text-slate-300 leading-relaxed">ඇණවුම් තහවුරු කිරීමෙන් පසු කඩිනම් courier සේවාවක් හරහා නිවසටම ලබා දීම.</p>
+        </div>
       </div>
-      <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-        <h3 class="font-bold text-lg text-royal">Clear 60-Capsule Packaging</h3>
-        <p class="text-sm text-slate-600 mt-2">Distinct color-coded bottles with clear 60-capsule counts and multilingual labeling.</p>
-      </div>
-      <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
-        <h3 class="font-bold text-lg text-royal">Islandwide Fulfillment</h3>
-        <p class="text-sm text-slate-600 mt-2">Fast delivery and flexible payment support coordinated by LeadX (Pvt.) Ltd.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Bottom CTA -->
-  <section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="rounded-3xl bg-gradient-to-r from-royal to-blue-800 text-white p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-      <div>
-        <h2 class="text-2xl font-extrabold">Interested in Retail, Wholesale, or Direct Orders?</h2>
-        <p class="text-blue-100 mt-1 text-sm sm:text-base">Connect with LeadX (Pvt.) Ltd. for Naturwave Ashwagandha and Garcinia capsule inquiries.</p>
-      </div>
-      <a href="contact.html" class="px-6 py-3 rounded-full bg-cyanbrand text-slate-950 font-bold text-sm whitespace-nowrap hover:bg-cyan-300 transition">
-        Contact LeadX Team
-      </a>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-gradient-to-br from-slate-950 via-royal to-blue-950 text-white pt-14 pb-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
-      <div>
-        <h3 class="text-xl font-extrabold">LeadX (Pvt.) Ltd.</h3>
-        <p class="text-sm text-blue-100 mt-3 leading-relaxed">
-          E-commerce, digital marketing, and brand scaling partner in Sri Lanka—powering Naturwave wellness lines.
-        </p>
-      </div>
-      <div>
-        <h4 class="font-bold text-sm uppercase tracking-wider text-cyan-300 mb-3">Quick Links</h4>
-        <ul class="space-y-2 text-sm text-blue-100">
-          <li><a href="index.html" class="hover:text-white">Home</a></li>
-          <li><a href="about.html" class="hover:text-white">About Us</a></li>
-          <li><a href="naturwave.html" class="hover:text-white">Naturwave</a></li>
-          <li><a href="pulsemax.html" class="hover:text-white">Pulsemax</a></li>
-          <li><a href="contact.html" class="hover:text-white">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 class="font-bold text-sm uppercase tracking-wider text-cyan-300 mb-3">Contact</h4>
-        <p class="text-sm text-blue-100">Email: <a href="mailto:biz.leadxsolutions@gmail.com" class="underline hover:text-white">biz.leadxsolutions@gmail.com</a></p>
-        <p class="text-sm text-blue-100 mt-2">Hotlines: +94 743 315 205 / +94 711 046 143 / +94 718 293 783</p>
-      </div>
+  <footer class="py-8 px-5 text-center text-xs text-slate-400 space-y-2">
+    <div class="flex flex-wrap justify-center gap-5 text-slate-300">
+      <a href="./" class="hover:text-amber-300">Home</a>
+      <a href="naturwave.html" class="hover:text-amber-300">Naturwave</a>
+      <a href="pulsemax.html" class="hover:text-amber-300">Pulsemax</a>
+      <a href="about.html" class="hover:text-amber-300">About</a>
+      <a href="contact.html" class="hover:text-amber-300">Contact</a>
     </div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs text-blue-200 flex flex-col sm:flex-row justify-between gap-2">
-      <span>© 2026 LeadX (Pvt.) Ltd. All rights reserved.</span>
-      <span>Naturwave • Redefine Your Life</span>
-    </div>
+    <p>© <span id="year"></span> LeadX (Pvt) Ltd. All rights reserved.</p>
   </footer>
 
   <script>
-    const menuButton = document.getElementById('menuButton');
-    const mobileMenu = document.getElementById('mobileMenu');
-    if (menuButton && mobileMenu) {
-      menuButton.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
-      });
-    }
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = !mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden", isOpen);
+      menuBtn.setAttribute("aria-expanded", String(!isOpen));
+    });
   </script>
 </body>
 </html>
-"""
-
-
-def build_naturwave_page(output_path: str = "naturwave.html") -> Path:
-  path = Path(output_path)
-  path.write_text(html_content.strip() + "\n", encoding="utf-8")
-  return path
-
-
-if __name__ == "__main__":
-  generated = build_naturwave_page()
-  print(f"Generated: {generated.resolve()}")
