@@ -1,0 +1,250 @@
+from pathlib import Path
+
+
+def generate_contact_page(
+    output_path: str = "contact.html",
+    whatsapp_number: str = "94700000000",  # Replace with your WhatsApp number (country code + number, no '+')
+    contact_email: str = "hello@leadx.lk",
+) -> Path:
+    html_content = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — LeadX (Pvt) Ltd</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html {{ scroll-behavior: smooth; }}
+    .glass-nav {{
+      background: rgba(9, 15, 30, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }}
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Navbar -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 font-bold tracking-tight text-lg">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span>LEAD<span class="text-amber-400">X</span></span>
+        <span class="text-xs font-normal text-slate-400 hidden sm:inline">Commerce &amp; Wellness</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a href="index.html" class="hover:text-amber-300 transition">Home</a>
+        <a href="about.html" class="hover:text-amber-300 transition">About</a>
+        <a href="pulsmax.html" class="hover:text-amber-300 transition">PULS MAX</a>
+        <a href="#contact-form" class="px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
+          Send Inquiry
+        </a>
+      </nav>
+      <a href="#contact-form" class="md:hidden px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-semibold">
+        Inquiry
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-28 pb-14 px-5 border-b border-white/10 bg-[radial-gradient(ellipse_at_top,_rgba(251,191,36,0.14),_transparent_60%)]">
+    <div class="max-w-6xl mx-auto space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-medium">
+        <span>LeadX (Pvt) Ltd</span>
+        <span>•</span>
+        <span>Orders, Partnerships &amp; Support</span>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight leading-[1.1]">
+        Get in Touch with <span class="text-amber-400">LeadX</span>.
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+        Reach out for product orders such as PULS MAX, wholesale or reseller inquiries, or general assistance across Sri Lanka.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Contact Grid -->
+  <section id="contact-form" class="py-16 px-5">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column: Direct Channels -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="rounded-3xl bg-slate-900/90 border border-white/10 p-7 space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">Direct Channels</p>
+            <h2 class="text-2xl font-bold mt-1">Connect Quickly</h2>
+          </div>
+
+          <div class="space-y-4 text-sm">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <p class="text-xs text-slate-400">Location</p>
+              <p class="font-semibold text-white mt-0.5">Colombo, Sri Lanka</p>
+              <p class="text-xs text-slate-400 mt-1">Islandwide courier dispatch available</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <p class="text-xs text-slate-400">Email</p>
+              <a href="mailto:{contact_email}" class="font-semibold text-amber-300 hover:underline mt-0.5 inline-block">
+                {contact_email}
+              </a>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <p class="text-xs text-slate-400">Instant Messaging</p>
+              <a
+                id="whatsappDirectLink"
+                href="https://wa.me/{whatsapp_number}?text=Hello%20LeadX%2C%20I%20would%20like%20to%20inquire."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-emerald-300 hover:underline mt-0.5 inline-block"
+              >
+                Chat on WhatsApp →
+              </a>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-white/10 text-xs text-slate-400">
+            Support Hours: Monday – Saturday, 9:00 AM – 6:00 PM
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Inquiry Form -->
+      <div class="lg:col-span-7">
+        <div class="rounded-3xl bg-slate-900 border border-white/10 p-7 sm:p-10">
+          <div class="mb-7">
+            <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Send a Message</p>
+            <h2 class="text-3xl font-bold mt-1.5">Order or General Inquiry</h2>
+            <p class="text-sm text-slate-400 mt-1">Complete the form below to preview your inquiry or open it directly in WhatsApp.</p>
+          </div>
+
+          <form id="contactForm" class="space-y-5" novalidate>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="fullName" class="block text-sm font-medium text-slate-200 mb-1.5">Full Name *</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="Your full name"
+                  class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+                <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="fullName">Please enter your name.</p>
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium text-slate-200 mb-1.5">Phone / WhatsApp *</label>
+                <input id="phone" name="phone" type="tel" required placeholder="07X XXX XXXX"
+                  class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+                <p class="text-xs text-rose-400 mt-1 hidden" data-error-for="phone">Please enter a contact number.</p>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label for="topic" class="block text-sm font-medium text-slate-200 mb-1.5">Topic</label>
+                <select id="topic" name="topic"
+                  class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400">
+                  <option value="PULS MAX Order">PULS MAX Order</option>
+                  <option value="Brand / Product Inquiry">Brand / Product Inquiry</option>
+                  <option value="Wholesale / Distribution">Wholesale / Distribution</option>
+                  <option value="General Support">General Support</option>
+                </select>
+              </div>
+              <div>
+                <label for="city" class="block text-sm font-medium text-slate-200 mb-1.5">City / District</label>
+                <input id="city" name="city" type="text" placeholder="e.g., Colombo, Kandy, Galle"
+                  class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-slate-200 mb-1.5">Message / Order Details</label>
+              <textarea id="message" name="message" rows="4" placeholder="Share product quantity, delivery city, or your question..."
+                class="w-full rounded-xl bg-slate-950 border border-white/15 px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-3.5">
+              <button type="submit"
+                class="px-7 py-3 rounded-xl bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition cursor-pointer">
+                Submit Inquiry
+              </button>
+              <button type="button" id="sendWhatsAppBtn"
+                class="px-6 py-3 rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-300 font-semibold hover:bg-emerald-500/25 transition cursor-pointer">
+                Send via WhatsApp
+              </button>
+            </div>
+
+            <div id="formSuccess" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-sm">
+              Thank you! Your inquiry details have been validated locally. Connect a backend endpoint or use "Send via WhatsApp" to send live messages.
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 px-5 text-center text-xs text-slate-400">
+    <p>© <span id="year"></span> LeadX (Pvt) Ltd. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const WA_NUMBER = "{whatsapp_number}";
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const form = document.getElementById("contactForm");
+    const successBox = document.getElementById("formSuccess");
+    const waBtn = document.getElementById("sendWhatsAppBtn");
+
+    function validateForm() {{
+      let valid = true;
+      ["fullName", "phone"].forEach((id) => {{
+        const input = document.getElementById(id);
+        const err = document.querySelector(`[data-error-for="${{id}}"]`);
+        const isEmpty = !input.value.trim();
+        err.classList.toggle("hidden", !isEmpty);
+        if (isEmpty) valid = false;
+      }});
+      return valid;
+    }}
+
+    form.addEventListener("submit", (e) => {{
+      e.preventDefault();
+      if (validateForm()) {{
+        successBox.classList.remove("hidden");
+        form.reset();
+      }}
+    }});
+
+    waBtn.addEventListener("click", () => {{
+      if (!validateForm()) return;
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const topic = document.getElementById("topic").value;
+      const city = document.getElementById("city").value.trim();
+      const msg = document.getElementById("message").value.trim();
+
+      const text = [
+        `Hello LeadX, new inquiry:`,
+        `Name: ${{name}}`,
+        `Phone: ${{phone}}`,
+        `Topic: ${{topic}}`,
+        city ? `City: ${{city}}` : null,
+        msg ? `Details: ${{msg}}` : null,
+      ].filter(Boolean).join("\\n");
+
+      const url = `https://wa.me/${{WA_NUMBER}}?text=${{encodeURIComponent(text)}}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }});
+  </script>
+</body>
+</html>
+"""
+    target = Path(output_path)
+    target.write_text(html_content.strip() + "\n", encoding="utf-8")
+    return target
+
+
+if __name__ == "__main__":
+    created_file = generate_contact_page(
+        output_path="contact.html",
+        whatsapp_number="94700000000",
+        contact_email="hello@leadx.lk",
+    )
+    print(f"Generated: {created_file.resolve()}")

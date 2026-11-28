@@ -1,0 +1,185 @@
+from pathlib import Path
+
+
+def generate_about_page(output_path: str = "about.html") -> Path:
+    html_content = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — LeadX (Pvt) Ltd</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass-nav {
+      background: rgba(9, 15, 30, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Navbar -->
+  <header class="glass-nav fixed top-0 inset-x-0 z-50 border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5 font-bold tracking-tight text-lg">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+        <span>LEAD<span class="text-amber-400">X</span></span>
+        <span class="text-xs font-normal text-slate-400 hidden sm:inline">Commerce &amp; Wellness</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+        <a href="index.html" class="hover:text-amber-300 transition">Home</a>
+        <a href="#story" class="hover:text-amber-300 transition">Our Story</a>
+        <a href="#brands" class="hover:text-amber-300 transition">Brand Ecosystem</a>
+        <a href="pulsmax.html" class="hover:text-amber-300 transition">PULS MAX</a>
+        <a href="index.html#contact" class="px-4 py-2 rounded-full bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
+          Contact Us
+        </a>
+      </nav>
+      <a href="index.html#contact" class="md:hidden px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-semibold">
+        Contact
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="pt-28 pb-20 px-5 border-b border-white/10 bg-[radial-gradient(ellipse_at_top,_rgba(251,191,36,0.14),_transparent_60%)]">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-medium">
+          <span>LeadX (Pvt) Ltd</span>
+          <span>•</span>
+          <span>Colombo, Sri Lanka</span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1]">
+          Building Modern Wellness &amp; Digital Commerce with <span class="text-amber-400">Purpose</span>.
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+          LeadX brings together creative packaging, targeted wellness brands, and responsive customer fulfillment to deliver everyday value across Sri Lanka.
+        </p>
+        <div class="flex flex-wrap gap-3.5 pt-1">
+          <a href="#brands" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
+            Explore Our Brands
+          </a>
+          <a href="pulsmax.html" class="px-6 py-3 rounded-xl border border-white/15 text-slate-200 hover:bg-white/5 transition">
+            View PULS MAX
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-3xl bg-slate-900/90 border border-white/10 p-7 space-y-5 shadow-2xl">
+          <p class="text-xs uppercase tracking-widest text-amber-400 font-semibold">At a Glance</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <p class="text-2xl font-bold text-white">Wellness</p>
+              <p class="text-xs text-slate-400 mt-1">Herbal &amp; daily care lines</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <p class="text-2xl font-bold text-amber-400">Design-Led</p>
+              <p class="text-xs text-slate-400 mt-1">Minimal rich presentation</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <p class="text-2xl font-bold text-white">Direct</p>
+              <p class="text-xs text-slate-400 mt-1">Fast order &amp; delivery flow</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-950 border border-white/10">
+              <p class="text-2xl font-bold text-amber-400">Sri Lanka</p>
+              <p class="text-xs text-slate-400 mt-1">Islandwide reach</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story & Mission -->
+  <section id="story" class="py-20 px-5 border-b border-white/10">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+      <div class="p-7 rounded-3xl bg-slate-900/75 border border-white/10 space-y-3">
+        <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Our Story</p>
+        <h2 class="text-2xl sm:text-3xl font-bold">Crafted for Speed, Clarity &amp; Trust</h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          LeadX focuses on connecting well-presented wellness and lifestyle products with customers through clear messaging, dependable operations, and practical digital storefronts.
+        </p>
+      </div>
+      <div class="p-7 rounded-3xl bg-slate-900/75 border border-white/10 space-y-3">
+        <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Vision &amp; Values</p>
+        <h2 class="text-2xl sm:text-3xl font-bold">Distinctive Brands, Honest Service</h2>
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+          From packaging aesthetics to doorstep dispatch, every touchpoint is built around responsive support, transparent communication, and continuous growth.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Ecosystem -->
+  <section id="brands" class="py-20 px-5 border-b border-white/10 bg-slate-900/30">
+    <div class="max-w-6xl mx-auto">
+      <div class="max-w-2xl mb-12">
+        <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Portfolio</p>
+        <h2 class="text-3xl sm:text-4xl font-bold mt-2">Core Brands &amp; Product Lines</h2>
+        <p class="text-slate-400 text-sm sm:text-base mt-2">
+          A growing lineup of wellness, herbal, and everyday care brands under LeadX.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <a href="pulsmax.html" class="group p-6 rounded-2xl bg-slate-950 border border-white/10 hover:border-amber-400/50 transition space-y-2">
+          <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition">PULS MAX</h3>
+          <p class="text-sm text-slate-400">Men's wellness herbal cream with trilingual label guidance.</p>
+        </a>
+        <div class="p-6 rounded-2xl bg-slate-950 border border-white/10 space-y-2">
+          <h3 class="text-lg font-bold text-white">Naturwave</h3>
+          <p class="text-sm text-slate-400">Modern wellness and lifestyle essentials for daily routines.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-950 border border-white/10 space-y-2">
+          <h3 class="text-lg font-bold text-white">Suwatha</h3>
+          <p class="text-sm text-slate-400">Accessible herbal wellness solutions tailored for home care.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-950 border border-white/10 space-y-2">
+          <h3 class="text-lg font-bold text-white">Specialties &amp; More</h3>
+          <p class="text-sm text-slate-400">Focused herbal formulations, teas, and targeted wellness lines.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="py-20 px-5">
+    <div class="max-w-4xl mx-auto rounded-3xl bg-slate-900 border border-white/10 p-8 sm:p-10 text-center space-y-5">
+      <h2 class="text-3xl font-bold">Ready to Connect with LeadX?</h2>
+      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+        Whether you are placing a personal order, exploring distribution, or looking for product information, our team is ready to assist.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5 pt-1">
+        <a href="index.html#contact" class="px-6 py-3 rounded-xl bg-amber-400 text-slate-950 font-semibold hover:bg-amber-300 transition">
+          Get in Touch
+        </a>
+        <a href="pulsmax.html" class="px-6 py-3 rounded-xl border border-white/15 text-slate-200 hover:bg-white/5 transition">
+          Explore PULS MAX
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-8 px-5 text-center text-xs text-slate-400">
+    <p>© <span id="year"></span> LeadX (Pvt) Ltd. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+"""
+    target = Path(output_path)
+    target.write_text(html_content.strip() + "\n", encoding="utf-8")
+    return target
+
+
+if __name__ == "__main__":
+    created_file = generate_about_page("about.html")
+    print(f"Generated: {created_file.resolve()}")
